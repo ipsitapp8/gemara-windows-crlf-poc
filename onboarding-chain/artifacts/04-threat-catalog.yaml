@@ -1,0 +1,32 @@
+title: Gemara Specification Failure Modes
+metadata:
+  id: GEMARA.SPEC.THR
+  type: ThreatCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft failure modes of the Gemara specification repository. One failure mode, written for the onboarding example.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  mapping-references:
+    - id: GEMARA.SPEC.CAP
+      title: Gemara Specification Capabilities
+      version: 0.1.0
+groups:
+  - id: environment-drift
+    title: Environment drift
+    description: A contributor's machine behaves differently from CI.
+threats:
+  - id: GEMARA.SPEC.THR01
+    title: Checks fail on an unchanged Windows clone
+    description: |
+      Git for Windows can write CRLF line endings on checkout (core.autocrlf=true). The formatting and
+      tidiness checks compare files byte for byte, so they fail before the contributor has changed
+      anything. CI runs on Ubuntu and never sees it.
+    group: environment-drift
+    capabilities:
+      - reference-id: GEMARA.SPEC.CAP
+        entries:
+          - reference-id: GEMARA.SPEC.CAP01
+            remarks: The local checks give a false failure.

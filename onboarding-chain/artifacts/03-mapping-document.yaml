@@ -1,0 +1,30 @@
+title: Gemara Specification Objectives to Capabilities
+metadata:
+  id: GEMARA.SPEC.MAP.OBJ-CAP
+  type: MappingDocument
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Links each objective to the capabilities that support it. Needed because a capability has no field that points at a guideline.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  mapping-references:
+    - id: GEMARA.SPEC.OBJ
+      title: Gemara Specification Objectives
+      version: 0.1.0
+    - id: GEMARA.SPEC.CAP
+      title: Gemara Specification Capabilities
+      version: 0.1.0
+source-reference:
+  reference-id: GEMARA.SPEC.OBJ
+  entry-type: Guideline
+target-reference:
+  reference-id: GEMARA.SPEC.CAP
+  entry-type: Capability
+mappings:
+  - id: MAP01
+    source: GEMARA.SPEC.OBJ.GL01
+    relationship: supported-by
+    targets:
+      - entry-id: GEMARA.SPEC.CAP01

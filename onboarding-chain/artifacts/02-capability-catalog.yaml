@@ -1,0 +1,22 @@
+title: Gemara Specification Capabilities
+metadata:
+  id: GEMARA.SPEC.CAP
+  type: CapabilityCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft capabilities of the Gemara specification repository. One capability, written for the onboarding example.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+groups:
+  - id: contributor-tooling
+    title: Contributor tooling
+    description: What the repository gives people who change it.
+capabilities:
+  - id: GEMARA.SPEC.CAP01
+    title: Local schema checks
+    description: |
+      Make targets that let a contributor check CUE formatting, module tidiness and the schema tests
+      on their own machine before opening a pull request.
+    group: contributor-tooling

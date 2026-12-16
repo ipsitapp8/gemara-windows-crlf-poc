@@ -1,0 +1,51 @@
+metadata:
+  id: GEMARA.SPEC.AUDIT.SAMPLE
+  type: AuditLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Sample audit of one control, to show the last step of the chain. Not a real pre-release audit.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  mapping-references:
+    - id: GEMARA.SPEC.POL
+      title: Gemara Specification Contribution Policy
+      version: 0.1.0
+    - id: GEMARA.SPEC.EVAL
+      title: Evaluation log from run_checks.py
+      version: 0.1.0
+target:
+  id: gemaraproj/gemara@dfa12cb965b7
+  name: Gemara specification repository
+  type: Software
+summary: |
+  One control reviewed. Two documented checks fail on an unchanged clone when Git writes CRLF line
+  endings. CI does not test that setting.
+criteria:
+  - reference-id: GEMARA.SPEC.POL
+results:
+  - id: RES01
+    title: CI does not cover clones with core.autocrlf=true
+    type: Gap
+    description: |
+      The formatting and tidiness checks fail with autocrlf on and pass with it off. The policy asks
+      for both settings on every pull request.
+    criteria-reference:
+      reference-id: GEMARA.SPEC.POL
+      entries:
+        - reference-id: PLAN01
+        - reference-id: PLAN02
+    evidence:
+      - id: EV01
+        type: EvaluationLog
+        collected-at: "2026-12-16T14:42:19Z"
+        description: Assessment results for both line-ending settings
+        source:
+          reference-id: GEMARA.SPEC.EVAL
+    recommendations:
+      - id: REC01
+        text: Pin LF endings for the files these checks compare (gemaraproj/gemara PR 751).
+        required: true
+      - id: REC02
+        text: Run the same checks in CI on a clone made with core.autocrlf=true.

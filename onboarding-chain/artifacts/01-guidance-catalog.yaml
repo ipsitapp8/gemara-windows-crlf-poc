@@ -1,0 +1,28 @@
+title: Gemara Specification Objectives
+metadata:
+  id: GEMARA.SPEC.OBJ
+  type: GuidanceCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft objectives for the Gemara specification repository. One objective, written for the onboarding example.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+type: Best Practice
+groups:
+  - id: contribution
+    title: Contribution
+    description: Objectives about people who change the specification.
+guidelines:
+  - id: GEMARA.SPEC.OBJ.GL01
+    title: A newcomer can run the documented checks
+    objective: |
+      Someone who clones the repository and follows the contributing guide gets passing checks
+      before they change anything, so a failure always points at their own change.
+    group: contribution
+    rationale:
+      importance: A check that fails on an untouched clone teaches people to ignore checks.
+      goals:
+        - A fresh clone passes on the operating systems contributors use.
+        - Local results match CI results.

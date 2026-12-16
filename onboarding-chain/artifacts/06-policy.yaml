@@ -1,0 +1,48 @@
+title: Gemara Specification Contribution Policy
+metadata:
+  id: GEMARA.SPEC.POL
+  type: Policy
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft policy that adopts the specification's own controls and the OSPS Baseline. For discussion with the maintainers.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  mapping-references:
+    - id: GEMARA.SPEC.CTL
+      title: Gemara Specification Controls
+      version: 0.1.0
+    - id: osps-baseline
+      title: Open Source Project Security Baseline
+      version: "2026-02"
+      url: https://baseline.openssf.org/
+contacts:
+  responsible:
+    - name: Gemara maintainers
+  accountable:
+    - name: Gemara maintainers
+scope:
+  in:
+    technologies: [gemaraproj/gemara]
+imports:
+  catalogs:
+    - reference-id: GEMARA.SPEC.CTL
+    - reference-id: osps-baseline
+adherence:
+  assessment-plans:
+    - id: PLAN01
+      requirement-id: GEMARA.SPEC.CTL01.AR01
+      frequency: every pull request and before every release
+      evaluation-methods:
+        - {id: fresh-clone, type: Behavioral, mode: Automated, required: true}
+    - id: PLAN02
+      requirement-id: GEMARA.SPEC.CTL01.AR02
+      frequency: every pull request and before every release
+      evaluation-methods:
+        - {id: fresh-clone, type: Behavioral, mode: Automated, required: true}
+    - id: PLAN03
+      requirement-id: GEMARA.SPEC.CTL01.AR03
+      frequency: every pull request and before every release
+      evaluation-methods:
+        - {id: fresh-clone, type: Behavioral, mode: Automated, required: true}

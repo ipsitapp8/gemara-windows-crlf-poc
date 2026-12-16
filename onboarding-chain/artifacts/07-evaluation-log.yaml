@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "id": "GEMARA.SPEC.EVAL",
+    "type": "EvaluationLog",
+    "gemara-version": "1.6.0",
+    "version": "0.1.0",
+    "description": "Documented checks on fresh clones of main at dfa12cb965b7",
+    "date": "2026-12-16T14:42:19Z",
+    "author": {
+      "id": "run-checks",
+      "name": "run_checks.py",
+      "type": "Software"
+    },
+    "mapping-references": [
+      {
+        "id": "GEMARA.SPEC.CTL",
+        "title": "Gemara Specification Controls",
+        "version": "0.1.0"
+      },
+      {
+        "id": "GEMARA.SPEC.POL",
+        "title": "Gemara Specification Contribution Policy",
+        "version": "0.1.0"
+      }
+    ]
+  },
+  "target": {
+    "id": "gemaraproj/gemara@dfa12cb965b7",
+    "name": "Gemara specification repository",
+    "type": "Software",
+    "environment": "Linux 6.18.44-fc-v2641, git version 2.43.0, cue version v0.15.1"
+  },
+  "result": "Failed",
+  "evaluations": [
+    {
+      "name": "Documented checks pass on a fresh clone",
+      "result": "Failed",
+      "message": "2 of 6 assessments passed",
+      "control": {
+        "reference-id": "GEMARA.SPEC.CTL",
+        "entry-id": "GEMARA.SPEC.CTL01"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "GEMARA.SPEC.CTL",
+            "entry-id": "GEMARA.SPEC.CTL01.AR01"
+          },
+          "plan": {
+            "reference-id": "GEMARA.SPEC.POL",
+            "entry-id": "PLAN01"
+          },
+          "description": "Run make cuefmtcheck on an unchanged clone made with core.autocrlf=true",
+          "applicability": [
+            "autocrlf-on"
+          ],
+          "steps": [
+            "git clone -c core.autocrlf=true",
+            "make cuefmtcheck"
+          ],
+          "start": "2026-12-16T14:42:18Z",
+          "end": "2026-12-16T14:42:18Z",
+          "steps-executed": 2,
+          "result": "Failed",
+          "message": "make cuefmtcheck exited with code 2"
+        },
+        {
+          "requirement": {
+            "reference-id": "GEMARA.SPEC.CTL",
+            "entry-id": "GEMARA.SPEC.CTL01.AR02"
+          },
+          "plan": {
+            "reference-id": "GEMARA.SPEC.POL",
+            "entry-id": "PLAN02"
+          },
+          "description": "Run make tidycheck on an unchanged clone made with core.autocrlf=true",
+          "applicability": [
+            "autocrlf-on"
+          ],
+          "steps": [
+            "git clone -c core.autocrlf=true",
+            "make tidycheck"
+          ],
+          "start": "2026-12-16T14:42:18Z",
+          "end": "2026-12-16T14:42:18Z",
+          "steps-executed": 2,
+          "result": "Failed",
+          "message": "make tidycheck exited with code 2"
+        },
+        {
+          "requirement": {
+            "reference-id": "GEMARA.SPEC.CTL",
+            "entry-id": "GEMARA.SPEC.CTL01.AR03"
+          },
+          "plan": {
+            "reference-id": "GEMARA.SPEC.POL",
+            "entry-id": "PLAN03"
+          },
+          "description": "Run make test on an unchanged clone made with core.autocrlf=true",
+          "applicability": [
+            "autocrlf-on"
+          ],
+          "steps": [
+            "git clone -c core.autocrlf=true",
+            "make test"
+          ],
+          "result": "Not Run",
+          "message": "make test was skipped on this machine"
+        },
+        {
+          "requirement": {
+            "reference-id": "GEMARA.SPEC.CTL",
+            "entry-id": "GEMARA.SPEC.CTL01.AR01"
+          },
+          "plan": {
+            "reference-id": "GEMARA.SPEC.POL",
+            "entry-id": "PLAN01"
+          },
+          "description": "Run make cuefmtcheck on an unchanged clone made with core.autocrlf=false",
+          "applicability": [
+            "autocrlf-off"
+          ],
+          "steps": [
+            "git clone -c core.autocrlf=false",
+            "make cuefmtcheck"
+          ],
+          "start": "2026-12-16T14:42:19Z",
+          "end": "2026-12-16T14:42:19Z",
+          "steps-executed": 2,
+          "result": "Passed",
+          "message": "make cuefmtcheck exited with code 0"
+        },
+        {
+          "requirement": {
+            "reference-id": "GEMARA.SPEC.CTL",
+            "entry-id": "GEMARA.SPEC.CTL01.AR02"
+          },
+          "plan": {
+            "reference-id": "GEMARA.SPEC.POL",
+            "entry-id": "PLAN02"
+          },
+          "description": "Run make tidycheck on an unchanged clone made with core.autocrlf=false",
+          "applicability": [
+            "autocrlf-off"
+          ],
+          "steps": [
+            "git clone -c core.autocrlf=false",
+            "make tidycheck"
+          ],
+          "start": "2026-12-16T14:42:19Z",
+          "end": "2026-12-16T14:42:19Z",
+          "steps-executed": 2,
+          "result": "Passed",
+          "message": "make tidycheck exited with code 0"
+        },
+        {
+          "requirement": {
+            "reference-id": "GEMARA.SPEC.CTL",
+            "entry-id": "GEMARA.SPEC.CTL01.AR03"
+          },
+          "plan": {
+            "reference-id": "GEMARA.SPEC.POL",
+            "entry-id": "PLAN03"
+          },
+          "description": "Run make test on an unchanged clone made with core.autocrlf=false",
+          "applicability": [
+            "autocrlf-off"
+          ],
+          "steps": [
+            "git clone -c core.autocrlf=false",
+            "make test"
+          ],
+          "result": "Not Run",
+          "message": "make test was skipped on this machine"
+        }
+      ]
+    }
+  ]
+}

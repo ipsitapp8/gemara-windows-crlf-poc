@@ -1,0 +1,54 @@
+title: Gemara Specification Controls
+metadata:
+  id: GEMARA.SPEC.CTL
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft controls for the Gemara specification repository. One control, written for the onboarding example.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  applicability-groups:
+    - id: autocrlf-on
+      title: Clone with core.autocrlf=true
+      description: The usual default for Git for Windows.
+    - id: autocrlf-off
+      title: Clone with core.autocrlf=false
+      description: The usual case on Linux and macOS, and in CI.
+  mapping-references:
+    - id: GEMARA.SPEC.THR
+      title: Gemara Specification Failure Modes
+      version: 0.1.0
+    - id: GEMARA.SPEC.OBJ
+      title: Gemara Specification Objectives
+      version: 0.1.0
+groups:
+  - id: contributor-experience
+    title: Contributor experience
+    description: Controls that keep local checks trustworthy.
+controls:
+  - id: GEMARA.SPEC.CTL01
+    title: Documented checks pass on a fresh clone
+    objective: |
+      An unchanged clone passes every documented check, whatever line-ending setting the
+      contributor's Git uses.
+    group: contributor-experience
+    threats:
+      - reference-id: GEMARA.SPEC.THR
+        entries:
+          - reference-id: GEMARA.SPEC.THR01
+    guidelines:
+      - reference-id: GEMARA.SPEC.OBJ
+        entries:
+          - reference-id: GEMARA.SPEC.OBJ.GL01
+    assessment-requirements:
+      - id: GEMARA.SPEC.CTL01.AR01
+        text: When the repository is freshly cloned, `make cuefmtcheck` MUST pass without any change to the files.
+        applicability: [autocrlf-on, autocrlf-off]
+      - id: GEMARA.SPEC.CTL01.AR02
+        text: When the repository is freshly cloned, `make tidycheck` MUST pass without any change to the files.
+        applicability: [autocrlf-on, autocrlf-off]
+      - id: GEMARA.SPEC.CTL01.AR03
+        text: When the repository is freshly cloned, `make test` MUST pass without any change to the files.
+        applicability: [autocrlf-on, autocrlf-off]
