@@ -1,0 +1,22 @@
+title: go-gemara Capabilities
+metadata:
+  id: GOGEMARA.CAP
+  type: CapabilityCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft. One feature of go-gemara, written as an example.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+groups:
+  - id: bundling
+    title: Bundling
+    description: Packaging artifacts together with what they depend on.
+capabilities:
+  - id: GOGEMARA.CAP01
+    title: Assemble a bundle with referenced dependencies
+    description: |
+      bundle.Assemble takes an artifact, fetches the artifacts named in its mapping references
+      and packages them with it.
+    group: bundling

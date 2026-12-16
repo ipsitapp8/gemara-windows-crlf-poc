@@ -1,0 +1,32 @@
+title: go-gemara Failure Modes
+metadata:
+  id: GOGEMARA.THR
+  type: ThreatCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft. One failure mode of go-gemara bundle assembly.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  mapping-references:
+    - id: GOGEMARA.CAP
+      title: go-gemara Capabilities
+      version: 0.1.0
+groups:
+  - id: integrity
+    title: Reference integrity
+    description: A reference in one artifact must point at something that exists.
+threats:
+  - id: GOGEMARA.THR01
+    title: A bundle with a dangling entry reference assembles without a warning
+    description: |
+      A threat that points at a capability entry which does not exist is packaged with the
+      capability catalog. Assemble reports success with no warnings, so the user can believe
+      the bundle is consistent.
+    group: integrity
+    capabilities:
+      - reference-id: GOGEMARA.CAP
+        entries:
+          - reference-id: GOGEMARA.CAP01
+            remarks: The bundle is produced but one of its references is broken.

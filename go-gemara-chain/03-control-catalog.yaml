@@ -1,0 +1,36 @@
+title: go-gemara Controls
+metadata:
+  id: GOGEMARA.CTL
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: Draft candidate control, not agreed with maintainers. Reference integrity design is tracked in gemara issue 584.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  applicability-groups:
+    - id: bundle-assembly
+      title: Bundle assembly
+      description: A caller assembles a bundle with go-gemara.
+  mapping-references:
+    - id: GOGEMARA.THR
+      title: go-gemara Failure Modes
+      version: 0.1.0
+groups:
+  - id: integrity
+    title: Reference integrity
+    description: Controls that keep references inside a bundle correct.
+controls:
+  - id: GOGEMARA.CTL01
+    title: Dangling entry references are reported
+    objective: A caller learns when a bundle contains a reference to an entry that does not exist.
+    group: integrity
+    threats:
+      - reference-id: GOGEMARA.THR
+        entries:
+          - reference-id: GOGEMARA.THR01
+    assessment-requirements:
+      - id: GOGEMARA.CTL01.AR01
+        text: When an artifact references an entry that does not exist in a bundled dependency, bundle assembly MUST report an error or a warning.
+        applicability: [bundle-assembly]

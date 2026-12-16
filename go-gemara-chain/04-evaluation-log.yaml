@@ -1,0 +1,40 @@
+metadata:
+  id: GOGEMARA.EVAL
+  type: EvaluationLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: One assessment, taken from my own run of the SDK test on 16 December 2026.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Software Assisted
+  mapping-references:
+    - id: GOGEMARA.CTL
+      title: go-gemara Controls
+      version: 0.1.0
+target:
+  id: gemaraproj/go-gemara@3ef3eef
+  name: go-gemara
+  type: Software
+  environment: Windows 11
+result: Failed
+evaluations:
+  - name: Dangling entry references are reported
+    result: Failed
+    message: A threat pointing at the missing entry CAP77 assembled with no warning.
+    control:
+      reference-id: GOGEMARA.CTL
+      entry-id: GOGEMARA.CTL01
+    assessment-logs:
+      - requirement:
+          reference-id: GOGEMARA.CTL
+          entry-id: GOGEMARA.CTL01.AR01
+        description: Assemble a threat catalog that points at a capability entry which does not exist
+        applicability: [bundle-assembly]
+        steps:
+          - go run . in first-run/sdk-test
+          - read section C2 of the output for the CAP77 case
+        steps-executed: 2
+        start: "2026-12-16T18:02:49Z"
+        result: Failed
+        message: "OK; imports=[capabilities.yaml] warnings=0"
