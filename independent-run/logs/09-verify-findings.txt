@@ -1,0 +1,26 @@
+gemara at dfa12cb
+go-gemara at 3ef3eef
+gemara-mcp at 90fe48d
+website at e6c8195
+.github at 059ab05
+
+ 1. CONFIRMED Weekly baseline scans save SARIF, not Gemara evaluation logs
+      upload-sarif is true in ['gemara', 'go-gemara', 'gemara-mcp', 'website'], kept for ['30'] days
+ 2. CONFIRMED go-gemara types are generated from an older specification
+      go-gemara v1.5.0, latest specification v1.6.0
+ 3. CONFIRMED Website examples pass on v1.6.0 and some fail on main
+      fail on v1.6.0: [], fail on main: ['risk-catalog-example.yaml', 'policy-example.yaml']
+ 4. CONFIRMED gemara-mcp asks for a lexicon path that no longer exists
+      v1.4.1 gives 200, v1.6.0 gives 404, built-in copy says 1.0.0
+ 5. CONFIRMED The three gemara-mcp catalogs share one metadata.id
+      {'capabilities': 'GEMARAPROJ.GEMARA.MCP', 'threats': 'GEMARAPROJ.GEMARA.MCP', 'controls': 'GEMARAPROJ.GEMARA.MCP'}
+ 6. CONFIRMED gemara-mcp's capability catalog leaves out the migrate tool and the about resource
+      neither 'migrat' nor 'gemara://about' appears in capabilities.yaml
+ 7. CONFIRMED CI and the tutorial use different CUE versions
+      {'gemara CI': 'v0.15.1', 'website CI': 'v0.15.4', 'tutorial': 'v0.15.4', 'go-gemara CI': 'v0.17.0-0.dev.0.20260320151706-d267795de4d3'}
+ 8. CONFIRMED The quickstart link in the organisation's security-insights.yml is broken
+      https://gemara.openssf.org/implementation/ gives 404
+ 9. CONFIRMED No repository has completed its security self assessment
+      ['gemara', 'go-gemara', 'gemara-mcp', 'website']
+10. CONFIRMED gemara-mcp's validate tool has no input size check, although control C01 asks for one
+      read internal/server/validate.go yourself to be sure
