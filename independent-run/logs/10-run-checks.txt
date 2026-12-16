@@ -1,0 +1,7 @@
+autocrlf=true  make cuefmtcheck  Failed
+autocrlf=true  make tidycheck    Failed
+autocrlf=true  make test         Failed
+autocrlf=false make cuefmtcheck  Passed
+autocrlf=false make tidycheck    Passed
+autocrlf=false make test         Passed
+overall: Failed. Wrote ..\artifacts\07-evaluation-log.yaml

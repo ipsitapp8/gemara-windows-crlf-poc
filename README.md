@@ -33,7 +33,7 @@ With CUE v0.18.0, `tidycheck` and `cuefmtcheck` fail in all three clones for an 
 ## Layout
 
 - `independent-run/`: my own run, typed in my PowerShell window. `REPORT.md` (full write-up), `EVIDENCE-INDEX.md` (screenshot to command to log, with SHA-256 hashes), `logs/`, `screenshots/`, `metadata/run-checks.ps1`.
-- `onboarding-chain/`: one problem (#721) followed through the Gemara model: objective, capability, failure mode, control, policy, evaluation, audit. Eight artifacts, plus `run_checks.py` (runs the documented checks on fresh clones and writes the evaluation log) and `verify_findings.py` (re-checks repository findings). **Its evaluation log comes from a Linux container, not from my Windows runs**, so `make test` is "Not Run" there. The Windows results are in `independent-run/`. See its README for status.
+- `onboarding-chain/`: one problem (#721) followed through the Gemara model: objective, capability, failure mode, control, policy, evaluation, audit. Eight artifacts, plus `run_checks.py` (runs the documented checks on fresh clones and writes the evaluation log) and `verify_findings.py` (re-checks repository findings). Its evaluation log is from my own Windows run on 16 December 2026 (`independent-run/logs/10-run-checks.txt`). See its README for status.
 - `first-run/`: the earlier run, with the evidence report, the Gemara artifacts I drafted for #721 (capabilities, threats, control catalog, two evaluation logs), a friction log, `sdk-test/` and the reproduction scripts.
 
 ## Who did what

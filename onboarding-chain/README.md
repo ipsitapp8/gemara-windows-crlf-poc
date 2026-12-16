@@ -41,7 +41,8 @@ so that they match the new log.
 
 - The files target Gemara v1.6.0. `06-policy.yaml` does not validate on `main`, where the shape of
   `contacts` has changed.
-- The evaluation log in this folder comes from a Linux container without Go modules, so `make test`
-  is "Not Run". Replace it with a run from your own machine.
+- The evaluation log in this folder is from my own Windows run on 16 December 2026 (Windows 11, cue v0.15.1,
+  `main` at `dfa12cb965b7`). Log: `independent-run/logs/10-run-checks.txt`. It was made with
+  `run_checks.py`, an AI-written script.
 - The files and scripts were drafted with AI assistance and need a human review. The
   artifacts are marked `Software Assisted` for that reason.

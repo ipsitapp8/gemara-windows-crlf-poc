@@ -5,7 +5,7 @@
     "gemara-version": "1.6.0",
     "version": "0.1.0",
     "description": "Documented checks on fresh clones of main at dfa12cb965b7",
-    "date": "2026-12-16T14:42:19Z",
+    "date": "2026-12-16T18:58:46Z",
     "author": {
       "id": "run-checks",
       "name": "run_checks.py",
@@ -28,14 +28,14 @@
     "id": "gemaraproj/gemara@dfa12cb965b7",
     "name": "Gemara specification repository",
     "type": "Software",
-    "environment": "Linux 6.18.44-fc-v2641, git version 2.43.0, cue version v0.15.1"
+    "environment": "Windows 11, git version 2.51.1.windows.1, cue version v0.15.1"
   },
   "result": "Failed",
   "evaluations": [
     {
       "name": "Documented checks pass on a fresh clone",
       "result": "Failed",
-      "message": "2 of 6 assessments passed",
+      "message": "3 of 6 assessments passed",
       "control": {
         "reference-id": "GEMARA.SPEC.CTL",
         "entry-id": "GEMARA.SPEC.CTL01"
@@ -58,8 +58,8 @@
             "git clone -c core.autocrlf=true",
             "make cuefmtcheck"
           ],
-          "start": "2026-12-16T14:42:18Z",
-          "end": "2026-12-16T14:42:18Z",
+          "start": "2026-12-16T18:57:29Z",
+          "end": "2026-12-16T18:57:30Z",
           "steps-executed": 2,
           "result": "Failed",
           "message": "make cuefmtcheck exited with code 2"
@@ -81,8 +81,8 @@
             "git clone -c core.autocrlf=true",
             "make tidycheck"
           ],
-          "start": "2026-12-16T14:42:18Z",
-          "end": "2026-12-16T14:42:18Z",
+          "start": "2026-12-16T18:57:30Z",
+          "end": "2026-12-16T18:57:32Z",
           "steps-executed": 2,
           "result": "Failed",
           "message": "make tidycheck exited with code 2"
@@ -104,8 +104,11 @@
             "git clone -c core.autocrlf=true",
             "make test"
           ],
-          "result": "Not Run",
-          "message": "make test was skipped on this machine"
+          "start": "2026-12-16T18:57:32Z",
+          "end": "2026-12-16T18:58:03Z",
+          "steps-executed": 2,
+          "result": "Failed",
+          "message": "make test exited with code 2"
         },
         {
           "requirement": {
@@ -124,8 +127,8 @@
             "git clone -c core.autocrlf=false",
             "make cuefmtcheck"
           ],
-          "start": "2026-12-16T14:42:19Z",
-          "end": "2026-12-16T14:42:19Z",
+          "start": "2026-12-16T18:58:13Z",
+          "end": "2026-12-16T18:58:15Z",
           "steps-executed": 2,
           "result": "Passed",
           "message": "make cuefmtcheck exited with code 0"
@@ -147,8 +150,8 @@
             "git clone -c core.autocrlf=false",
             "make tidycheck"
           ],
-          "start": "2026-12-16T14:42:19Z",
-          "end": "2026-12-16T14:42:19Z",
+          "start": "2026-12-16T18:58:15Z",
+          "end": "2026-12-16T18:58:17Z",
           "steps-executed": 2,
           "result": "Passed",
           "message": "make tidycheck exited with code 0"
@@ -170,8 +173,11 @@
             "git clone -c core.autocrlf=false",
             "make test"
           ],
-          "result": "Not Run",
-          "message": "make test was skipped on this machine"
+          "start": "2026-12-16T18:58:17Z",
+          "end": "2026-12-16T18:58:45Z",
+          "steps-executed": 2,
+          "result": "Passed",
+          "message": "make test exited with code 0"
         }
       ]
     }

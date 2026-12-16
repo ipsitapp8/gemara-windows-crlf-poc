@@ -20,7 +20,7 @@ target:
   name: Gemara specification repository
   type: Software
 summary: |
-  One control reviewed. Two documented checks fail on an unchanged clone when Git writes CRLF line
+  One control reviewed. Three documented checks fail on an unchanged clone when Git writes CRLF line
   endings. CI does not test that setting.
 criteria:
   - reference-id: GEMARA.SPEC.POL
@@ -29,17 +29,18 @@ results:
     title: CI does not cover clones with core.autocrlf=true
     type: Gap
     description: |
-      The formatting and tidiness checks fail with autocrlf on and pass with it off. The policy asks
+      The formatting, tidiness and test checks fail with autocrlf on and pass with it off. The policy asks
       for both settings on every pull request.
     criteria-reference:
       reference-id: GEMARA.SPEC.POL
       entries:
         - reference-id: PLAN01
         - reference-id: PLAN02
+        - reference-id: PLAN03
     evidence:
       - id: EV01
         type: EvaluationLog
-        collected-at: "2026-12-16T14:42:19Z"
+        collected-at: "2026-12-16T18:58:46Z"
         description: Assessment results for both line-ending settings
         source:
           reference-id: GEMARA.SPEC.EVAL
