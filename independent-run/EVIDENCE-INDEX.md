@@ -73,3 +73,14 @@ Full results table: REPORT.md section 6.
 - Screenshot 04 and log 04 record the unexpected change of the global cue (REPORT 3.1).
 - The first attempts of stage 3a and stage 4a failed on a relative log path (REPORT 10). Those failures are not in any screenshot.
 - The logs and screenshots contain the Windows user name and paths. Review them before sharing publicly.
+
+## Additional runs (16 December 2026, after the main run)
+
+Run in my own PowerShell on the same machine. Both logs were saved by `Tee-Object`, which writes UTF-16. I converted them to UTF-8 so GitHub can show them. The text is unchanged. The hashes below are of the UTF-8 files in this repo.
+
+| Log | Command | What it shows | SHA-256 |
+|---|---|---|---|
+| `logs/09-sdk-test.txt` | `go run . C:\Users\ipsit\Desktop\gemara-poc\gemara-721-dogfood` in `first-run/sdk-test` | `gemara.SchemaVersion = v1.5.0`. `gemara.Load` accepts a missing required field, a dangling entry id (AR99) and `gemara-version 9.9.9`, and rejects the enum typo and the wrong type. `bundle.Assemble` gives "OK, warnings=0" for a threat pointing at a missing capability. | `2aed91f353ff50d8b7023e85071d530fda948d9b3ff8b1061e86ecfb80172c33` |
+| `logs/09-breaking-check.txt` | `make breaking-check` in the `s2-main-crlf-false` clone | Compares `main` against the v1.6.0 baseline and ends with "Backward compatibility check complete." It reports that 33 cross-field conditionals were left out of the OpenAPI projection. I have not checked whether those rules are compared another way. | `dc750d9f8d48582589cd8ff82043f6dfea2477ef4cc47bff91319bc70eb6a585` |
+
+No screenshots were saved for these two runs. The `cue vet` rejection cases and the website-examples check have not been run yet.

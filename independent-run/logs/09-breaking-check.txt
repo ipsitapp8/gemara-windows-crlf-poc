@@ -1,0 +1,48 @@
+  >  Checking for breaking schema changes ...
+  >  Comparing against v1 baseline v1.6.0
+make : cue2openapi: 33 cross-field conditional(s) were omitted because the CUE OpenAPI projector 
+cannot translate them; each is described under x-rules on its schema:
+At line:1 char:1
++ make breaking-check 2>&1 | Tee-Object C:\Users\ipsit\gemara-independe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (cue2openapi: 33... on its schema::String) [], RemoteExc 
+   eption
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\auditlog.cue:32:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\auditlog.cue:104:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\capabilitycatalog.cue:20:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\collections.cue:26:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\collections.cue:31:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\collections.cue:36:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\controlcatalog.cue:20:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\controlcatalog.cue:96:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\enforcementlog.cue:20:3
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\entities.cue:123:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\entities.cue:128:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\entities.cue:133:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\evaluationlog.cue:20:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\evaluationlog.cue:43:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\evaluationlog.cue:78:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\evaluationlog.cue:74:26
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\evidence.cue:181:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\evidence.cue:191:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\guidancecatalog.cue:29:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\guidancecatalog.cue:115:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\lexicon.cue:22:19
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\mappingdocument.cue:29:22
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\metadata.cue:63:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\metadata.cue:68:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\policy.cue:28:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\policy.cue:100:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\policy.cue:105:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\policy.cue:161:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\policy.cue:167:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\principlecatalog.cue:20:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\riskcatalog.cue:28:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\threatcatalog.cue:20:2
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\vectorcatalog.cue:22:2
+cue2openapi: 1 reference(s) to another field were projected as that field's type, because OpenAPI 
+cannot tie one value to another; each is described under x-rules on its schema:
+  C:\Users\ipsit\gemara-independent-test\s2-main-crlf-false\evaluationlog.cue:97:33
+  >  Backward compatibility check complete.
