@@ -1,0 +1,42 @@
+title: Gemara Schemas Repository - Contributor Capabilities (issue #721 slice)
+
+metadata:
+  id: GEMARA.DOGFOOD.CAP
+  type: CapabilityCatalog
+  gemara-version: "1.6.0"
+  version: "0.1.0"
+  draft: true
+  date: "2026-12-16T04:30:00+05:30"
+  description: >
+    One slice of the contributor-facing capabilities of gemaraproj/gemara,
+    written to test whether Gemara can describe its own onboarding. Covers
+    only the Windows line-ending problem in gemaraproj/gemara#721.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Human
+
+groups:
+  - id: contributor-workflow
+    title: Contributor workflow
+    description: What a contributor can do with the repository after cloning it.
+
+capabilities:
+  - id: GEMARA.DOGFOOD.CAP01
+    title: Run the project checks on a fresh checkout
+    description: >
+      A contributor can clone gemaraproj/gemara and run make test,
+      make cuefmtcheck and make tidycheck on an unmodified checkout and get
+      a pass. CONTRIBUTING.md names make test and make cuefmtcheck;
+      make tidycheck is run by CI through the validate-cue action and is not
+      named in CONTRIBUTING.md.
+    group: contributor-workflow
+
+  - id: GEMARA.DOGFOOD.CAP02
+    title: Run the project checks in CI on every pull request
+    description: >
+      CI runs make test (ci.yml) and the validate-cue action (make tidycheck,
+      make cuefmtcheck, make lintcue) on Ubuntu runners. This capability is
+      not affected by the threat modelled here, because Ubuntu checkouts
+      are LF; it is listed to show why CI alone does not detect the threat.
+    group: contributor-workflow

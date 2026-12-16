@@ -1,0 +1,62 @@
+title: Gemara Schemas Repository - Onboarding Controls (issue #721 slice)
+
+metadata:
+  id: GEMARA.DOGFOOD.CTRL
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: "0.1.0"
+  draft: true
+  date: "2026-12-16T04:30:00+05:30"
+  description: >
+    A proposed control for the line-ending threat in gemaraproj/gemara#721.
+    The control is PROPOSED: it exists only in the open, unreviewed pull
+    request gemaraproj/gemara#751 and is marked state Draft. It is not part
+    of gemaraproj/gemara main.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Human
+  mapping-references:
+    - id: GEMARA.DOGFOOD.THR
+      title: Gemara Schemas Repository - Onboarding Threats (issue #721 slice)
+      version: "0.1.0"
+      url: "file://./threats.yaml"
+  applicability-groups:
+    - id: git-autocrlf-true
+      title: Git applies core.autocrlf=true
+      description: Contributors whose Git converts LF to CRLF on checkout, as on a default Git for Windows setup.
+
+groups:
+  - id: checkout-integrity
+    title: Checkout integrity
+    description: Controls that keep a fresh checkout byte-identical to what the checks expect.
+
+controls:
+  - id: GEMARA.DOGFOOD.CTRL01
+    title: Pin LF line endings for files that byte-comparing checks read
+    objective: >
+      A fresh checkout on a machine with core.autocrlf=true passes the
+      project checks, because the files they read keep LF line endings.
+    group: checkout-integrity
+    state: Draft
+    assessment-requirements:
+      - id: GEMARA.DOGFOOD.CTRL01.AR01
+        text: >
+          The repository MUST contain a .gitattributes file that sets
+          eol=lf for the CUE files and the CLI golden data.
+        applicability: ["git-autocrlf-true"]
+      - id: GEMARA.DOGFOOD.CTRL01.AR02
+        text: >
+          On a fresh clone with core.autocrlf=true, git ls-files --eol MUST
+          report w/lf for the files covered by that rule.
+        applicability: ["git-autocrlf-true"]
+      - id: GEMARA.DOGFOOD.CTRL01.AR03
+        text: >
+          On a fresh clone with core.autocrlf=true, make test,
+          make tidycheck and make cuefmtcheck MUST pass, using the CUE
+          version that CI uses for tidycheck and cuefmtcheck.
+        applicability: ["git-autocrlf-true"]
+    threats:
+      - reference-id: GEMARA.DOGFOOD.THR
+        entries:
+          - reference-id: GEMARA.DOGFOOD.THR01

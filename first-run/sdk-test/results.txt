@@ -1,0 +1,51 @@
+go-gemara checkout: 3ef3eef13de6d2a2ebd5c4a24bb95cb88f1c668a (local main; generated from schema v1.5.0)
+go: go version go1.26.2 windows/amd64
+run: 2026-12-16T04:19:50+05:30
+artifact folder state: file://./ URLs
+
+== A. gemara.Load of each artifact, then compare every scalar value in the source YAML with the decoded struct (re-encoded as JSON)
+   gemara.SchemaVersion = v1.5.0
+   capabilities.yaml            loaded OK; 20 scalar values in source, 0 not found in decoded output
+   threats.yaml                 loaded OK; 24 scalar values in source, 0 not found in decoded output
+   control-catalog.yaml         loaded OK; 31 scalar values in source, 0 not found in decoded output
+   evaluation-log-main.yaml     loaded OK; 78 scalar values in source, 0 not found in decoded output
+   evaluation-log-pr751.yaml    loaded OK; 79 scalar values in source, 0 not found in decoded output
+
+== B. Does Load reject things that cue vet rejects or accepts? (mutated copies in a scratch dir)
+   unknown top-level field                accepted by Load; marker value present in decoded output: false
+   unknown nested field                   accepted by Load; marker value present in decoded output: false
+   state typo (Drfat)                     REJECTED by Load: error decoding YAML: invalid Lifecycle: "Drfat" (valid: Active, Deprecated, Draft, Retired)
+   result not in enum (Maybe)             REJECTED by Load: error decoding YAML: invalid Result: "Maybe" (valid: Failed, Needs Review, Not Applicable, Not Run, Passed, Un...
+   missing required field (description)   accepted by Load
+   entry-id AR99 (dangling)               accepted by Load
+   aggregate Passed over Failed           accepted by Load
+   wrong type (version: [1])              REJECTED by Load: error decoding YAML: [7:12] cannot unmarshal []interface {} into Go struct field CapabilityCatalog.Metadata of...
+   gemara-version 9.9.9                   accepted by Load
+
+== C. bundle.Assemble on each artifact (fetcher.URI with BasePath = the artifact folder)
+   capabilities.yaml            OK; imports=[] warnings=0
+      manifest: capabilities.yaml (GEMARA.DOGFOOD.CAP, role=artifact) depends on []
+   threats.yaml                 OK; imports=[capabilities.yaml] warnings=0
+      manifest: threats.yaml (GEMARA.DOGFOOD.THR, role=artifact) depends on [capabilities.yaml]
+      manifest: capabilities.yaml (GEMARA.DOGFOOD.CAP, role=import) depends on []
+   control-catalog.yaml         OK; imports=[] warnings=0
+      manifest: control-catalog.yaml (GEMARA.DOGFOOD.CTRL, role=artifact) depends on []
+   evaluation-log-main.yaml     OK; imports=[] warnings=0
+      manifest: evaluation-log-main.yaml (GEMARA.DOGFOOD.EVAL.MAIN, role=artifact) depends on []
+   evaluation-log-pr751.yaml    OK; imports=[] warnings=0
+      manifest: evaluation-log-pr751.yaml (GEMARA.DOGFOOD.EVAL.PR751, role=artifact) depends on []
+
+== C2. Same threat catalog, but each mutation of what it points at
+   [threat -> CAP77 (entry does not exist)]
+   c1.yaml                      OK; imports=[capabilities.yaml] warnings=0
+      manifest: c1.yaml (GEMARA.DOGFOOD.THR, role=artifact) depends on [capabilities.yaml]
+      manifest: capabilities.yaml (GEMARA.DOGFOOD.CAP, role=import) depends on []
+   [mapping-reference url -> missing file]
+   c2.yaml                      ERROR: fetching dependency "GEMARA.DOGFOOD.CAP" from file://./does-not-exist.yaml: error opening file: open C:\Users\ipsit\AppData\Local\Temp\goload607836145\does-not-...
+   [imports reference-id not declared in mapping-references]
+   c3.yaml                      OK; imports=[] warnings=0
+      manifest: c3.yaml (GEMARA.DOGFOOD.THR, role=artifact) depends on []
+   [legacy url form file:./capabilities.yaml (single colon)]
+   c4.yaml                      ERROR: fetching dependency "GEMARA.DOGFOOD.CAP" from file:./capabilities.yaml: error opening file: open C:\Users\ipsit\AppData\Local\Temp\goload607836145\file:.\capabi...
+   [url removed (URL-less reference)]
+   c5.yaml                      ERROR: unmatched mapping-reference: c5.yaml (artifact "GEMARA.DOGFOOD.THR"): mapping-reference "GEMARA.DOGFOOD.CAP" does not match any artifact metadata.id in the set

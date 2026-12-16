@@ -1,0 +1,157 @@
+metadata:
+  id: GEMARA.DOGFOOD.EVAL.PR751
+  type: EvaluationLog
+  gemara-version: "1.6.0"
+  version: "0.1.0"
+  draft: true
+  date: "2026-12-16T04:30:00+05:30"
+  description: >
+    Manual evaluation of GEMARA.DOGFOOD.CTRL01 against a fresh checkout of
+    the head of the open pull request gemaraproj/gemara#751. The pull
+    request is unreviewed and unmerged. The checks were executed by an AI coding assistant on the author's machine from scripts the author reviewed; times are
+    run windows, not per-step timings. Fresh clones only: an existing
+    checkout was not tested.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda (runs executed by an AI coding assistant)
+    type: Software Assisted
+  mapping-references:
+    - id: GEMARA.DOGFOOD.CTRL
+      title: Gemara Schemas Repository - Onboarding Controls (issue #721 slice)
+      version: "0.1.0"
+      url: "file://./control-catalog.yaml"
+    - id: EVID.EXP1
+      title: Experiment 1 transcript (CUE v0.18.0; make test)
+      version: "2026-12-16"
+      url: "file://./evidence/exp1-cue-v0.18.0-full-session.log"
+    - id: EVID.EXP2
+      title: Experiment 2 transcript (CUE v0.15.1; make tidycheck, make cuefmtcheck)
+      version: "2026-12-16"
+      url: "file://./evidence/exp2-cue-v0.15.1-full-session.log"
+    - id: EVID.EXP2R
+      title: Experiment 2 repeat on the same machine (CUE v0.15.1)
+      version: "2026-12-16"
+      url: "file://./evidence/exp2-repeat-cue-v0.15.1-full-session.log"
+
+target:
+  id: gemaraproj/gemara#751@5d075b6
+  name: gemaraproj/gemara pull request 751 head, fresh clone
+  type: Software
+  version: 5d075b6062d7d7bd3df99e9e0fd67f9d4e326f51
+  environment: Windows 11, PowerShell 5.1, git core.autocrlf=true (local), Go 1.26.2; PR is based directly on main 879a71c
+
+result: Passed
+
+evaluations:
+  - name: GEMARA.DOGFOOD.CTRL01 on PR 751
+    result: Passed
+    message: >
+      All three requirements were met on a fresh clone of the PR head with
+      core.autocrlf=true. This shows the proposed control works in that
+      setting; it does not show the pull request is accepted or complete.
+    control:
+      reference-id: GEMARA.DOGFOOD.CTRL
+      entry-id: GEMARA.DOGFOOD.CTRL01
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.DOGFOOD.CTRL
+          entry-id: GEMARA.DOGFOOD.CTRL01.AR01
+        description: Look for a .gitattributes file in the working tree of a fresh clone of the PR head.
+        result: Passed
+        message: .gitattributes is present and git ls-files --eol shows attr/text eol=lf on the three files.
+        applicability: ["git-autocrlf-true"]
+        steps:
+          - Fetch pull/751/head into a fresh clone with core.autocrlf=true.
+          - Test for .gitattributes in the working tree.
+        steps-executed: 2
+        start: "2026-12-16T03:59:00+05:30"
+        end: "2026-12-16T04:01:00+05:30"
+        confidence-level: High
+        evidence:
+          - id: EVID.PR751.AR01
+            type: ManualRunTranscript
+            collected-at: "2026-12-16T04:01:00+05:30"
+            description: Transcript lines 1858-1864 - ".gitattributes present in working tree? True" and the eol table.
+            source:
+              reference-id: EVID.EXP1
+              coordinate: lines 1858-1864
+              digest: sha256:f37b540fdda3f3f3e83c7460ba73b8a62b7df5041bddd507e03a908ae463556d
+
+      - requirement:
+          reference-id: GEMARA.DOGFOOD.CTRL
+          entry-id: GEMARA.DOGFOOD.CTRL01.AR02
+        description: Run git ls-files --eol on controlcatalog.cue, cue.mod/module.cue and the CLI golden file.
+        result: Passed
+        message: All three files report i/lf w/lf with attr/text eol=lf.
+        applicability: ["git-autocrlf-true"]
+        steps:
+          - Clone with core.autocrlf=true.
+          - Run git ls-files --eol on the three files.
+        steps-executed: 2
+        start: "2026-12-16T03:59:00+05:30"
+        end: "2026-12-16T04:01:00+05:30"
+        confidence-level: High
+        evidence:
+          - id: EVID.PR751.AR02
+            type: ManualRunTranscript
+            collected-at: "2026-12-16T04:01:00+05:30"
+            description: Transcript lines 1862-1864 (experiment 1); same output at lines 140-142 of experiment 2.
+            source:
+              reference-id: EVID.EXP1
+              coordinate: lines 1862-1864
+              digest: sha256:f37b540fdda3f3f3e83c7460ba73b8a62b7df5041bddd507e03a908ae463556d
+
+      - requirement:
+          reference-id: GEMARA.DOGFOOD.CTRL
+          entry-id: GEMARA.DOGFOOD.CTRL01.AR03
+        description: Run make test, make tidycheck and make cuefmtcheck on the fresh PR clone.
+        result: Passed
+        message: >
+          make test exit 0 (experiment 1, CUE v0.18.0 installed; the Go tests
+          do not call the cue binary). make tidycheck and make cuefmtcheck
+          exit 0 with CUE v0.15.1 in two runs on the same machine. With
+          CUE v0.18.0 both of those checks fail for every checkout
+          (gemaraproj/gemara#666), so this requirement was only assessable
+          with the CI CUE version.
+        applicability: ["git-autocrlf-true"]
+        steps:
+          - Run make test (experiment 1).
+          - Run make tidycheck with CUE v0.15.1 (experiment 2).
+          - Run make cuefmtcheck with CUE v0.15.1 (experiment 2).
+        steps-executed: 3
+        start: "2026-12-16T03:59:00+05:30"
+        end: "2026-12-16T04:04:16+05:30"
+        confidence-level: Medium
+        evidence:
+          - id: EVID.PR751.AR03.TEST
+            type: ManualRunTranscript
+            collected-at: "2026-12-16T04:01:00+05:30"
+            description: make test exit code 0 (line 3592); TestGoldenDocument PASS (line 3551).
+            source:
+              reference-id: EVID.EXP1
+              coordinate: lines 3551 and 3592
+              digest: sha256:f37b540fdda3f3f3e83c7460ba73b8a62b7df5041bddd507e03a908ae463556d
+          - id: EVID.PR751.AR03.TIDY
+            type: ManualRunTranscript
+            collected-at: "2026-12-16T04:04:16+05:30"
+            description: make tidycheck exit code 0 (line 165).
+            source:
+              reference-id: EVID.EXP2
+              coordinate: line 165
+              digest: sha256:d4289bf6a6f1cb794ae5b89d76be9e9850434153686fafda0d1491e7d5061c33
+          - id: EVID.PR751.AR03.FMT
+            type: ManualRunTranscript
+            collected-at: "2026-12-16T04:04:16+05:30"
+            description: make cuefmtcheck exit code 0 (line 183).
+            source:
+              reference-id: EVID.EXP2
+              coordinate: line 183
+              digest: sha256:d4289bf6a6f1cb794ae5b89d76be9e9850434153686fafda0d1491e7d5061c33
+          - id: EVID.PR751.AR03.REPEAT
+            type: ManualRunTranscript
+            collected-at: "2026-12-16T04:07:13+05:30"
+            description: Repeat run, same machine - tidycheck line 165 and cuefmtcheck line 183 both exit 0.
+            source:
+              reference-id: EVID.EXP2R
+              coordinate: lines 165 and 183
+              digest: sha256:7dfbc734602e69a43656d21fa0715eb4fa66ef19ec2d0e2c8b29b1c8c9469f4c

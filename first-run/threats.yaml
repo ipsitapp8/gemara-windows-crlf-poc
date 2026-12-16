@@ -1,0 +1,51 @@
+title: Gemara Schemas Repository - Onboarding Threats (issue #721 slice)
+
+metadata:
+  id: GEMARA.DOGFOOD.THR
+  type: ThreatCatalog
+  gemara-version: "1.6.0"
+  version: "0.1.0"
+  draft: true
+  date: "2026-12-16T04:30:00+05:30"
+  description: >
+    Threats to the contributor capabilities in GEMARA.DOGFOOD.CAP. Only the
+    line-ending threat from gemaraproj/gemara#721 is modelled.
+  author:
+    id: ipsitapp8
+    name: Ipsita Priyadarsini Panda
+    type: Human
+  mapping-references:
+    - id: GEMARA.DOGFOOD.CAP
+      title: Gemara Schemas Repository - Contributor Capabilities (issue #721 slice)
+      version: "0.1.0"
+      url: "file://./capabilities.yaml"
+
+imports:
+  - reference-id: GEMARA.DOGFOOD.CAP
+    entries:
+      - reference-id: GEMARA.DOGFOOD.CAP01
+        remarks: The capability this threat affects.
+      - reference-id: GEMARA.DOGFOOD.CAP02
+        remarks: Imported for contrast; not affected, so no threat entry maps to it.
+
+groups:
+  - id: environment-differences
+    title: Differences between contributor environments and CI
+    description: Threats that appear only in some contributor environments.
+
+threats:
+  - id: GEMARA.DOGFOOD.THR01
+    title: Git converts LF to CRLF on checkout and byte-comparing checks fail
+    description: >
+      The repository stores its CUE files and CLI golden data with LF line
+      endings. When Git runs with core.autocrlf=true, a fresh checkout writes
+      them with CRLF. make test (TestGoldenDocument), make tidycheck and
+      make cuefmtcheck compare or rewrite bytes and fail on an unmodified
+      checkout. Reproduced on one Windows 11 machine; see
+      GEMARA.DOGFOOD.EVAL.MAIN. CI runs on Ubuntu, so it does not observe
+      this.
+    group: environment-differences
+    capabilities:
+      - reference-id: GEMARA.DOGFOOD.CAP
+        entries:
+          - reference-id: GEMARA.DOGFOOD.CAP01

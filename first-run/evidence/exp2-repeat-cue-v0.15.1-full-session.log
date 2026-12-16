@@ -1,0 +1,256 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216040641
+Username: KHUSI\ipsit
+RunAs User: KHUSI\ipsit
+Configuration Name: 
+Machine: KHUSI (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command $__claudeCodeScript = $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT; $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT = $null; try { if ($PSVersionTable.PSVersion.Major -ge 7) { $ErrorView = 0 } } catch {}; Invoke-Expression -Command $__claudeCodeScript
+Process ID: 13556
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Evidence directory: C:\Users\ipsit\gemara-721-cue1501-20261216-040641
+
+========== INSTALL CUE v0.15.1 into C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin ==========
+
+cue resolved to:
+C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin\cue.exe
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+git version 2.51.1.windows.1
+GNU Make 4.4.1
+Built for Windows32
+Copyright (C) 1988-2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+go version go1.26.2 windows/amd64
+
+========== CHECKOUT: main-autocrlf-true (ref=main, local core.autocrlf=true) ==========
+Cloning into 'C:\Users\ipsit\gemara-721-cue1501-20261216-040641\main-autocrlf-true'...
+From https://github.com/gemaraproj/gemara
+ * branch            main       -> FETCH_HEAD
+HEAD is now at 879a71c fix(ci): drop stale v1.5.0 entries from .oasdiff-allow (#731)
+
+Commit:
+879a71c11046acd87db13dc9e98db5a1d29d06fd
+
+Effective core.autocrlf:
+file:.git/config	true
+
+git ls-files --eol (w/crlf = CRLF on disk):
+i/lf    w/crlf  attr/                 	controlcatalog.cue
+i/lf    w/crlf  attr/                 	cue.mod/module.cue
+i/lf    w/crlf  attr/                 	cmd/internal/cmd/testdata/openapi.golden.yaml
+
+Status right after checkout (should be clean):
+
+========== CHECKS: main, autocrlf=true, cue v0.15.1 ==========
+
+----- make tidycheck  (main, autocrlf=true, cue v0.15.1) -----
+CUE_VERSION_BEFORE_CHECK: C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin\cue.exe
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+  >  Tidying cue.mod ...
+  >  Checking CUE module tidiness ...
+Error: cue.mod is not tidy. Please run 'make tidy' and commit the changes.
+warning: in the working copy of 'cue.mod/module.cue', LF will be replaced by CRLF the next time Git touches it
+make: *** [Makefile:49: tidycheck] Error 1
+EXIT_CODE [main, autocrlf=true, cue v0.15.1] make tidycheck = 2
+Working tree after this check:
+ M cue.mod/module.cue
+
+----- make cuefmtcheck  (main, autocrlf=true, cue v0.15.1) -----
+CUE_VERSION_BEFORE_CHECK: C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin\cue.exe
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+  >  Verifying CUE formatting ...
+auditlog.cue
+capabilitycatalog.cue
+collections.cue
+controlcatalog.cue
+enforcementlog.cue
+entities.cue
+evaluationlog.cue
+evidence.cue
+guidancecatalog.cue
+lexicon.cue
+mapping_inline.cue
+mappingdocument.cue
+metadata.cue
+policy.cue
+principlecatalog.cue
+riskcatalog.cue
+threatcatalog.cue
+vectorcatalog.cue
+make: *** [Makefile:58: cuefmtcheck] Error 1
+EXIT_CODE [main, autocrlf=true, cue v0.15.1] make cuefmtcheck = 2
+Working tree after this check:
+
+========== CHECKOUT: pr-751-autocrlf-true (ref=pull/751/head, local core.autocrlf=true) ==========
+Cloning into 'C:\Users\ipsit\gemara-721-cue1501-20261216-040641\pr-751-autocrlf-true'...
+From https://github.com/gemaraproj/gemara
+ * branch            refs/pull/751/head -> FETCH_HEAD
+HEAD is now at 5d075b6 fix: pin LF line endings for CUE files and CLI golden data
+
+Commit:
+5d075b6062d7d7bd3df99e9e0fd67f9d4e326f51
+
+Effective core.autocrlf:
+file:.git/config	true
+
+git ls-files --eol (w/crlf = CRLF on disk):
+i/lf    w/lf    attr/text eol=lf      	controlcatalog.cue
+i/lf    w/lf    attr/text eol=lf      	cue.mod/module.cue
+i/lf    w/lf    attr/text eol=lf      	cmd/internal/cmd/testdata/openapi.golden.yaml
+
+Status right after checkout (should be clean):
+
+========== CHECKS: PR 751, autocrlf=true, cue v0.15.1 ==========
+
+----- make tidycheck  (PR 751, autocrlf=true, cue v0.15.1) -----
+CUE_VERSION_BEFORE_CHECK: C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin\cue.exe
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+  >  Tidying cue.mod ...
+  >  Checking CUE module tidiness ...
+  >  CUE module is tidy.
+EXIT_CODE [PR 751, autocrlf=true, cue v0.15.1] make tidycheck = 0
+Working tree after this check:
+
+----- make cuefmtcheck  (PR 751, autocrlf=true, cue v0.15.1) -----
+CUE_VERSION_BEFORE_CHECK: C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin\cue.exe
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+  >  Verifying CUE formatting ...
+EXIT_CODE [PR 751, autocrlf=true, cue v0.15.1] make cuefmtcheck = 0
+Working tree after this check:
+
+PR 751 merge-base vs main:
+From https://github.com/gemaraproj/gemara
+ * branch            main       -> FETCH_HEAD
+879a71c11046acd87db13dc9e98db5a1d29d06fd
+879a71c11046acd87db13dc9e98db5a1d29d06fd
+
+========== CHECKOUT: main-autocrlf-false (ref=main, local core.autocrlf=false) ==========
+Cloning into 'C:\Users\ipsit\gemara-721-cue1501-20261216-040641\main-autocrlf-false'...
+From https://github.com/gemaraproj/gemara
+ * branch            main       -> FETCH_HEAD
+HEAD is now at 879a71c fix(ci): drop stale v1.5.0 entries from .oasdiff-allow (#731)
+
+Commit:
+879a71c11046acd87db13dc9e98db5a1d29d06fd
+
+Effective core.autocrlf:
+file:.git/config	false
+
+git ls-files --eol (w/crlf = CRLF on disk):
+i/lf    w/lf    attr/                 	controlcatalog.cue
+i/lf    w/lf    attr/                 	cue.mod/module.cue
+i/lf    w/lf    attr/                 	cmd/internal/cmd/testdata/openapi.golden.yaml
+
+Status right after checkout (should be clean):
+
+========== CHECKS: main, autocrlf=false (CONTROL), cue v0.15.1 ==========
+
+----- make tidycheck  (main, autocrlf=false (CONTROL), cue v0.15.1) -----
+CUE_VERSION_BEFORE_CHECK: C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin\cue.exe
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+  >  Tidying cue.mod ...
+  >  Checking CUE module tidiness ...
+  >  CUE module is tidy.
+EXIT_CODE [main, autocrlf=false (CONTROL), cue v0.15.1] make tidycheck = 0
+Working tree after this check:
+
+----- make cuefmtcheck  (main, autocrlf=false (CONTROL), cue v0.15.1) -----
+CUE_VERSION_BEFORE_CHECK: C:\Users\ipsit\gemara-721-cue1501-20261216-040641\cue-bin\cue.exe
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+  >  Verifying CUE formatting ...
+EXIT_CODE [main, autocrlf=false (CONTROL), cue v0.15.1] make cuefmtcheck = 0
+Working tree after this check:
+
+========== COMPLETE ==========
+Evidence saved under: C:\Users\ipsit\gemara-721-cue1501-20261216-040641
+**********************
+Windows PowerShell transcript end
+End time: 20261216040713
+**********************

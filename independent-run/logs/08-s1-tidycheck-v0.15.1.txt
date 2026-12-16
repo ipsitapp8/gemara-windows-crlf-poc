@@ -1,0 +1,22 @@
+scenario=s1 dir=s1-main-crlf-true target=tidycheck cue-label=v0.15.1  
+879a71c11046acd87db13dc9e98db5a1d29d06fd
+cue version v0.15.1
+
+CUE language version v0.15.1
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+  DefaultGODEBUG containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+---- make tidycheck ----  
+  >  Tidying cue.mod ...
+  >  Checking CUE module tidiness ...
+Error: cue.mod is not tidy. Please run 'make tidy' and commit the changes.
+warning: in the working copy of 'cue.mod/module.cue', LF will be replaced by CRLF the next time Git touches it
+make: *** [Makefile:49: tidycheck] Error 1
+EXIT_CODE=2
+git status after check:  M cue.mod/module.cue

@@ -1,0 +1,29 @@
+scenario=s3 dir=s3-pr751-crlf-true target=cuefmtcheck cue-label=v0.18.0  
+5d075b6062d7d7bd3df99e9e0fd67f9d4e326f51
+cue version v0.18.0
+
+CUE language version v0.18.0
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+---- make cuefmtcheck ----  
+  >  Verifying CUE formatting ...
+capabilitycatalog.cue
+controlcatalog.cue
+enforcementlog.cue
+evaluationlog.cue
+evidence.cue
+guidancecatalog.cue
+mappingdocument.cue
+old-style alias syntax (=) is not allowed as of language version v0.18.0; use postfix syntax (~X or ~(K,V)):
+    metadata.cue:51:4
+old-style alias syntax (=) is not allowed as of language version v0.18.0; use postfix syntax (~X or ~(K,V)):
+    metadata.cue:54:4
+make: *** [Makefile:58: cuefmtcheck] Error 1
+EXIT_CODE=2
+git status after check: 

@@ -1,0 +1,34 @@
+scenario=s2 dir=s2-main-crlf-false target=tidycheck cue-label=v0.18.0  
+879a71c11046acd87db13dc9e98db5a1d29d06fd
+cue version v0.18.0
+
+CUE language version v0.18.0
+
+Go version go1.26.2
+      -buildmode exe
+       -compiler gc
+     CGO_ENABLED 0
+          GOARCH amd64
+            GOOS windows
+         GOAMD64 v1
+---- make tidycheck ----  
+  >  Tidying cue.mod ...
+  >  Checking CUE module tidiness ...
+Error: cue.mod is not tidy. Please run 'make tidy' and commit the changes.
+diff --git a/cue.mod/module.cue b/cue.mod/module.cue
+index e02e6a4..2f382ed 100644
+--- a/cue.mod/module.cue
++++ b/cue.mod/module.cue
+@@ -1,7 +1,3 @@
+ module: "github.com/gemaraproj/gemara@v1"
+-language: {
+-	version: "v0.15.1"
+-}
+-source: {
+-	kind: "git"
+-}
++language: version: "v0.15.1"
++source: kind:      "git"
+make: *** [Makefile:49: tidycheck] Error 1
+EXIT_CODE=2
+git status after check:  M cue.mod/module.cue
