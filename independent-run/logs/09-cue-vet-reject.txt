@@ -1,0 +1,9 @@
+cue : metadata.description: incomplete value string:
+At line:1 char:1
++ cue vet -c -d '#CapabilityCatalog' github.com/gemaraproj/gemara@v1.6. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (metadata.descri...e value string::String) [], RemoteExc 
+   eption
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    ..\..\..\AppData\Local\cue\mod\extract\github.com\gemaraproj\gemara@v1.6.0\metadata.cue:45:15
